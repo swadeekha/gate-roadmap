@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GATE &amp; JAM Compass</title>
+<meta name="claude:search" content="A study tracker and resource library for GATE CSE, GATE Data Science &amp; AI, and IIT JAM Mathematics. Each subject lists year-independent syllabus topics to tick off, plus books, lectures and practice sites ranked as primary, secondary or reference, with separate research-oriented tracks for Theoretical CS, AI/ML, and computer-applied mathematics. Progress saves in the browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#EEF0F7;--sf:#fff;--ink:#151A33;--mu:#59628A;--ln:#D3D8E8;--ac:#3B3FD8;--ai:#fff;--hl:#E4E6FA;--ok:#1E8A55;--p:#3B3FD8;--s:#0E8F86;--r:#7A829F;--q:#B86E00}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0E1122;--sf:#171B33;--ink:#E7E9F7;--mu:#99A1C6;--ln:#2A3055;--ac:#8E92FF;--ai:#0E1122;--hl:#20264A;--ok:#5CCB92;--p:#8E92FF;--s:#4CC9BF;--r:#9AA2C0;--q:#F0A94A}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0E1122;--sf:#171B33;--ink:#E7E9F7;--mu:#99A1C6;--ln:#2A3055;--ac:#8E92FF;--ai:#0E1122;--hl:#20264A;--ok:#5CCB92;--p:#8E92FF;--s:#4CC9BF;--r:#9AA2C0;--q:#F0A94A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;padding:26px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.w{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--ac)}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.05}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:end}
+.top p{margin:6px 0 0;color:var(--mu);max-width:58ch}
+.st{min-width:min(100%,260px);font-size:13px;color:var(--mu)}.st div{display:flex;justify-content:space-between;gap:12px}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:var(--sf)}
+.seg button{border:0;background:0;padding:8px 14px;color:var(--mu);font-size:14px}.seg button+button{border-left:1px solid var(--ln)}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--ai);font-weight:600}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.nx{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--q);border-radius:10px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.nx b{font-family:Newsreader,serif;font-size:1.25rem;font-weight:600}.nx span{color:var(--mu);font-size:14px;display:block}
+.btn{border:1px solid var(--ac);background:var(--ac);color:var(--ai);padding:7px 13px;border-radius:8px;font-weight:600;font-size:14px}
+.main{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+@media(max-width:820px){.main{grid-template-columns:1fr}}
+.nav{display:flex;flex-direction:column;gap:14px}.nav h3{font-size:1rem;color:var(--mu);font-weight:500;margin-bottom:5px}
+.sb{display:block;width:100%;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 11px;margin-bottom:5px}
+.sb[aria-current=true]{border-color:var(--ac);background:var(--hl)}.sb small{display:block;color:var(--mu)}
+.sb.dn{border-left:4px solid var(--ok)}
+.pn{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:20px}
+.pn h2{font-size:1.6rem}.pn h3{font-size:1.1rem;margin:20px 0 8px}
+.tp{display:flex;gap:9px;padding:5px 0;border-top:1px solid var(--ln);cursor:pointer}.tp:first-of-type{border:0}
+input[type=checkbox]{accent-color:var(--ok);width:17px;height:17px;margin-top:3px;flex:none;cursor:pointer}
+.tp.on span{color:var(--mu);text-decoration:line-through}
+.rs{display:flex;flex-wrap:wrap;gap:6px 9px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--ln)}
+.rs a{flex:1;min-width:180px;word-break:break-word}
+.bd{flex:none;font-size:12px;font-weight:600;padding:1px 8px;border-radius:5px;color:var(--ai);min-width:76px;text-align:center;margin-top:1px}
+.pp{background:var(--p)}.ss{background:var(--s)}.rr{background:var(--r)}.qq{background:var(--q)}
+.g{columns:2 320px;gap:24px}.g section{break-inside:avoid;margin-bottom:16px}.g h3{font-size:1.05rem}.g p{margin:2px 0;color:var(--mu);font-size:14px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mu)}
+.lg .bd{min-width:0}.note{color:var(--mu);font-size:14px;margin:4px 0 12px}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+const L={
+apt:["General aptitude","Verbal: grammar, vocabulary, comprehension; Numerical: ratio, percentage, time and work, speed; Data interpretation; Logical and spatial reasoning",["P:GATE aptitude PYQs, last 10 years@gateoverflow.in","S:R.S. Aggarwal, Quantitative Aptitude","R:Wren & Martin, English Grammar"]],
+la:["Linear algebra","Vector spaces, basis, dimension; matrices, rank, determinants; linear systems; eigenvalues, Cayley–Hamilton; diagonalisation; LU, QR, SVD; inner products, projections; positive definite matrices",["P:Gilbert Strang, MIT 18.06 lectures@ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/","P:Strang, Introduction to Linear Algebra","S:3Blue1Brown, Essence of Linear Algebra@3blue1brown.com","S:Axler, Linear Algebra Done Right","R:Trefethen & Bau, Numerical Linear Algebra","Q:GATE Overflow, linear algebra PYQs@gateoverflow.in"]],
+calc:["Calculus","Limits, continuity, differentiability; mean value theorems; maxima and minima; Taylor series; definite and improper integrals; sequences and series; partial derivatives",["P:Thomas’ Calculus","S:MIT 18.01 Single Variable Calculus@ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/","R:Apostol, Calculus","Q:GATE Overflow, calculus PYQs@gateoverflow.in"]],
+opt:["Calculus and optimisation","Multivariable calculus, gradient, Jacobian, Hessian; limits, continuity, series; unconstrained optimisation; Lagrange multipliers, KKT; convex sets and functions; gradient descent and variants",["P:Boyd & Vandenberghe, Convex Optimization (free)@web.stanford.edu/~boyd/cvxbook/","P:Thomas’ Calculus","S:Stanford EE364A lectures@web.stanford.edu/class/ee364a/","S:MIT 18.02 Multivariable Calculus@ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/","R:Nocedal & Wright, Numerical Optimization","Q:GATE DA PYQs and mocks@testbook.com"]],
+prob:["Probability and statistics","Counting, axioms; conditional probability, Bayes; random variables, standard distributions; expectation, variance, moments; joint and conditional distributions; covariance; LLN and CLT; MLE; confidence intervals; hypothesis tests",["P:Blitzstein, Harvard Stat 110 lectures and book@projects.iq.harvard.edu/stat110","S:Sheldon Ross, A First Course in Probability","S:NPTEL, Probability and Statistics@nptel.ac.in","R:Casella & Berger, Statistical Inference","R:Wasserman, All of Statistics","Q:GATE Overflow, probability PYQs@gateoverflow.in"]],
+dm:["Discrete mathematics","Propositional and predicate logic; sets, relations, functions; posets, lattices; groups; counting, pigeonhole, inclusion–exclusion; recurrences, generating functions; graph theory; trees",["P:Kenneth Rosen, Discrete Mathematics","S:MIT 6.042J, Mathematics for Computer Science@ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/","R:Graham, Knuth, Patashnik, Concrete Mathematics","R:Narsingh Deo, Graph Theory","Q:GATE Overflow, discrete maths PYQs@gateoverflow.in"]],
+dl:["Digital logic","Boolean algebra, K-maps; combinational circuits; flip-flops, counters, sequential design; number systems, floating point",["P:Morris Mano, Digital Design","S:NPTEL, Digital Circuits@nptel.ac.in","Q:GATE Overflow, digital logic PYQs@gateoverflow.in"]],
+coa:["Computer organisation","Machine instructions, addressing modes; ALU and datapath; control unit; pipelining and hazards; cache and memory hierarchy; I/O, interrupts, DMA",["P:Hennessy & Patterson, Computer Organization and Design","S:Hamacher, Computer Organization","R:Hennessy & Patterson, Quantitative Approach","Q:GATE Overflow, COA PYQs@gateoverflow.in"]],
+ds_cse:["Programming and data structures (C)","C basics, pointers, memory layout; recursion and call stack; arrays, stacks, queues, linked lists; trees, BST, AVL, heaps; hashing; graph representations",["P:Kernighan & Ritchie, The C Programming Language","S:Horowitz & Sahni, Fundamentals of Data Structures in C","S:GeeksforGeeks C & DS practice@geeksforgeeks.org/c-programming-language/","R:Skiena, Algorithm Design Manual","Q:GATE Overflow, Programming & DS PYQs@gateoverflow.in"]],
+ds_da:["Programming and data structures (Python)","Python basics, lists, dicts, sets, tuples; functions, recursion, OOP; stacks, queues, linked lists; trees, BST, heaps; hashing; graph representations; NumPy & Pandas fundamentals",["P:Miller & Ranum, Problem Solving with Algorithms and Data Structures using Python (free)@runestone.academy/ns/books/published/pythonds3/index.html","P:Wes McKinney, Python for Data Analysis (free)@wesmckinney.com/book/","S:Luciano Ramalho, Fluent Python","S:Real Python tutorials@realpython.com","R:Goodrich, Tamassia & Goldwasser, Data Structures and Algorithms in Python","Q:LeetCode Python track@leetcode.com/problemset/"]],
+alg:["Algorithms","Asymptotics, recurrences, master theorem; divide and conquer; greedy; dynamic programming; BFS, DFS, shortest paths, MST, flows; sorting, searching; NP-completeness",["P:Cormen et al., CLRS","S:MIT 6.006 lectures@ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/","S:Kleinberg & Tardos, Algorithm Design","R:Jeff Erickson, Algorithms (free)@jeffe.cs.illinois.edu/teaching/algorithms/","Q:Codeforces@codeforces.com","Q:LeetCode@leetcode.com"]],
+toc:["Theory of computation","Regular languages, DFA, NFA, regex; pumping lemma; CFG, PDA; Turing machines; decidability, reductions; P, NP, NP-complete",["P:Sipser, Introduction to the Theory of Computation","S:NPTEL, Theory of Computation@nptel.ac.in","R:Hopcroft, Motwani, Ullman","Q:GATE Overflow, TOC PYQs@gateoverflow.in"]],
+cd:["Compiler design","Lexical analysis; LL and LR parsing; syntax-directed translation; intermediate code; optimisation; runtime environments",["P:Aho et al., Compilers (Dragon Book)","S:NPTEL, Compiler Design@nptel.ac.in","R:Cooper & Torczon, Engineering a Compiler"]],
+os:["Operating systems","Processes, threads; CPU scheduling; synchronisation, deadlocks; memory management, virtual memory; file systems; disk scheduling",["P:Silberschatz, Galvin, Gagne, OS Concepts","S:OSTEP (free)@pages.cs.wisc.edu/~remzi/OSTEP/","R:Tanenbaum, Modern Operating Systems","Q:GATE Overflow, OS PYQs@gateoverflow.in"]],
+db_cse:["Databases","ER model; relational algebra, tuple calculus; SQL; normalisation, FDs; transactions, concurrency control; B+ trees, indexing, file organisation",["P:Silberschatz, Korth, Sudarshan, Database System Concepts","S:CMU 15-445 lectures@15445.courses.cs.cmu.edu","S:Ramakrishnan & Gehrke","Q:GATE Overflow, DBMS PYQs@gateoverflow.in"]],
+db_da:["Databases and warehousing","ER model; relational algebra; SQL; normalisation, FDs; indexing and transactions; Data warehousing, ETL, OLAP; star and snowflake schemas, concept hierarchies",["P:Silberschatz, Korth, Sudarshan, Database System Concepts","S:Kimball & Ross, The Data Warehouse Toolkit","S:CMU 15-445 lectures@15445.courses.cs.cmu.edu","Q:SQLZoo interactive practice@sqlzoo.net"]],
+cn:["Computer networks","Layered models; data link, MAC; switching; IP addressing, routing; TCP, UDP, congestion control; DNS, HTTP, SMTP; security basics",["P:Kurose & Ross, Computer Networking","S:Forouzan, Data Communications and Networking","R:Stevens, TCP/IP Illustrated","Q:GATE Overflow, CN PYQs@gateoverflow.in"]],
+ml:["Machine learning","Regression, classification, bias–variance, regularisation; SVM, trees, ensembles; k-NN, Naive Bayes; k-means, PCA, GMM and EM; neural networks, backprop; evaluation metrics",["P:Andrew Ng, CS229 and ML Specialization@cs229.stanford.edu","P:Deisenroth et al., Mathematics for Machine Learning (free)@mml-book.github.io/","S:Bishop, Pattern Recognition and ML","S:Hastie et al., Elements of Statistical Learning (free)@hastie.su.domains/ElemStatLearn/","R:Murphy, Probabilistic Machine Learning","Q:Kaggle Learn@kaggle.com/learn"]],
+ai:["Artificial intelligence","Uninformed and informed search; adversarial search; constraint satisfaction; logic and inference; Bayesian networks; exact and approximate inference; HMMs",["P:Russell & Norvig, AIMA","S:NPTEL, Artificial Intelligence@nptel.ac.in","R:Koller & Friedman, Probabilistic Graphical Models","R:Sutton & Barto, Reinforcement Learning (free)@incompleteideas.net/book/the-book-2nd.html"]],
+res_cse:["Research track: Theoretical CS","Complexity classes, circuits, randomised computation; approximation and randomised algorithms; probabilistic method and spectral graph theory; cryptography and pseudorandomness basics; reading one TCS paper a month (STOC, FOCS, SODA); writing proofs and surveying one open problem",["P:Arora & Barak, Computational Complexity (draft free)@theory.cs.princeton.edu/complexity/","S:Williamson & Shmoys, Design of Approximation Algorithms (free)@designofapproxalgs.com","S:Motwani & Raghavan, Randomized Algorithms","S:Boneh & Shoup, A Graduate Course in Applied Cryptography (free)@crypto.stanford.edu/~dabo/cryptobook/","S:Wigderson, Mathematics and Computation (free)@math.ias.edu/avi/book","R:Alon & Spencer, The Probabilistic Method","R:Spielman, Spectral and Algebraic Graph Theory (free)@cs-www.cs.yale.edu/homes/spielman/sagt/","R:O’Donnell, Analysis of Boolean Functions (free)@arxiv.org/abs/2105.10386","R:Computational Complexity blog@blog.computationalcomplexity.org","Q:ECCC, complexity reports@eccc.weizmann.ac.il","Q:arXiv cs.CC, new papers@arxiv.org/list/cs.CC/recent","Q:arXiv cs.DS, new papers@arxiv.org/list/cs.DS/recent"]],
+res_da:["Research track: AI & ML","Deep learning fundamentals; CNNs, vision transformers and LLMs; reinforcement learning and policy gradients; reading one ML paper a week; reimplementing a paper in PyTorch; LaTeX and technical writing; NeurIPS, ICML and ICLR workshops",["P:Goodfellow et al., Deep Learning (free)@deeplearningbook.org","P:Zhang et al., Dive into Deep Learning (free)@d2l.ai","S:Stanford CS231n@cs231n.stanford.edu","S:Stanford CS224N@web.stanford.edu/class/cs224n/","R:Keshav, How to Read a Paper@ccr.sigcomm.org/online/files/p83-keshavA.pdf","Q:arXiv cs.LG, new papers@arxiv.org/list/cs.LG/recent","Q:Hugging Face daily papers@huggingface.co/papers"]],
+ra:["Real analysis","Sequences and series, convergence tests; metric basics, compactness; continuity, uniform continuity; differentiability; Riemann integration; uniform convergence",["P:Bartle & Sherbert, Introduction to Real Analysis","S:Abbott, Understanding Analysis","S:Malik & Arora, Mathematical Analysis","R:Rudin, Principles of Mathematical Analysis","Q:JAM Mathematics previous-year papers","Q:NPTEL, Real Analysis@nptel.ac.in"]],
+jc:["Calculus, one and several variables","Limits, mean value theorems, Taylor; maxima and minima; partial derivatives; double and triple integrals; areas and volumes",["P:Thomas’ Calculus","S:Shanti Narayan, Differential Calculus","S:MIT 18.02 Multivariable Calculus@ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/","Q:JAM Mathematics previous-year papers"]],
+de:["Differential equations","First-order ODEs: exact, linear, Bernoulli; linear ODEs with constant coefficients; Cauchy–Euler; variation of parameters; Laplace transforms; first-order PDEs",["P:Simmons, Differential Equations","S:Ross, Differential Equations","R:Coddington, Introduction to ODE","R:Arnold, Ordinary Differential Equations"]],
+vc:["Vector calculus","Gradient, divergence, curl; line, surface, volume integrals; Green’s, Stokes’ and Gauss’ theorems",["P:Marsden & Tromba, Vector Calculus","S:Shanti Narayan, Vector Calculus","R:Spivak, Calculus on Manifolds"]],
+ga:["Group theory and algebra","Groups, subgroups, cyclic groups; permutation groups; cosets, Lagrange; normal subgroups, quotients; isomorphism theorems; Sylow basics; rings",["P:Gallian, Contemporary Abstract Algebra","S:Herstein, Topics in Algebra","R:Dummit & Foote, Abstract Algebra","R:Artin, Algebra"]],
+jl:["Linear algebra","Vector spaces, bases; linear maps, rank–nullity; rank, systems; eigenvalues, Cayley–Hamilton; diagonalisation; inner product spaces, Gram–Schmidt; symmetric and orthogonal matrices",["P:Hoffman & Kunze, Linear Algebra","S:Strang, MIT 18.06 lectures@ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/","S:Axler, Linear Algebra Done Right","R:Halmos, Finite-Dimensional Vector Spaces"]],
+ext:["Bridge: probability and optimisation","Outside the JAM MA syllabus, needed for ML: probability basics, distributions, expectation; linear regression; gradient methods; convexity",["P:Blitzstein, Harvard Stat 110@projects.iq.harvard.edu/stat110","S:Boyd & Vandenberghe, Convex Optimization@web.stanford.edu/~boyd/cvxbook/","S:Deisenroth et al., Mathematics for ML@mml-book.github.io/","R:Wasserman, All of Statistics"]],
+rb:["Research bridge","Measure and integration; functional analysis intro; probability theory; learning theory and high-dimensional probability; Numerical analysis: errors, root finding, interpolation, quadrature, ODE solvers; Numerical linear algebra: conditioning, LU, QR, SVD, iterative methods; Continuous and convex optimisation; Combinatorics, graph theory and discrete structures for computing; Number theory and cryptography basics; Scientific computing in Python with NumPy and SciPy; Finite difference methods and mathematical modelling",["P:Tao, Analysis I","S:Axler, Measure, Integration & Real Analysis (free)@measure.axler.net","R:Vershynin, High-Dimensional Probability (free)@math.uci.edu/~rvershyn/papers/HDP-book/HDP-book.html","R:Shalev-Shwartz & Ben-David, Understanding Machine Learning (free)@cs.huji.ac.il/~shais/UnderstandingMachineLearning/","P:Burden & Faires, Numerical Analysis","P:Trefethen & Bau, Numerical Linear Algebra","S:Heath, Scientific Computing: An Introductory Survey","S:NPTEL, Numerical Analysis@nptel.ac.in","S:Boyd & Vandenberghe, Introduction to Applied Linear Algebra (free)@web.stanford.edu/~boyd/vmls/","S:Diestel, Graph Theory (free)@diestel-graph-theory.com","S:Strang, MIT 18.085 Computational Science and Engineering","R:Golub & Van Loan, Matrix Computations","R:LeVeque, Finite Difference Methods for ODEs and PDEs","R:Trefethen, Approximation Theory and Approximation Practice","R:Brunton & Kutz, Data-Driven Science and Engineering@databookuw.com","R:Hoffstein, Pipher & Silverman, An Introduction to Mathematical Cryptography","Q:SciPy Lecture Notes@scipy-lectures.org","Q:Numerical Tours, hands-on notebooks@numerical-tours.com","Q:arXiv math.NA, new papers@arxiv.org/list/math.NA/recent","Q:arXiv math.OC, new papers@arxiv.org/list/math.OC/recent"]]
+};
+
+const E={
+cse:["GATE CSE",[["Mathematics and aptitude",["apt","la","calc","prob","dm"]],["Core computer science",["dl","coa","ds_cse","alg","toc","cd","os","db_cse","cn"]],["Beyond the exam",["res_cse"]]]],
+da:["GATE DA",[["Mathematics and aptitude",["apt","la","opt","prob"]],["Core data science",["ds_da","alg","db_da","ml","ai"]],["Beyond the exam",["res_da"]]]],
+jam:["IIT JAM Maths",[["Analysis and calculus",["ra","jc","de","vc"]],["Algebra",["ga","jl"]],["Beyond the exam",["ext","rb"]]]]
+};
+
+const X=[["GATE Overflow, PYQs sorted by topic","gateoverflow.in"],["NPTEL lectures and assignments","nptel.ac.in"],["Testbook, mock tests","testbook.com"],["Project Euler, maths problems","projecteuler.net"]];
+const TI={P:["Primary","pp"],S:["Secondary","ss"],R:["Reference","rr"],Q:["Practice","qq"]};
+
+let st={ex:"cse",v:"plan",s:null,d:{}};
+try{
+ const saved=JSON.parse(localStorage.getItem("gjc")||"{}");
+ if(saved&&typeof saved==="object"){
+  st=Object.assign(st,saved);
+  if(!st.d||typeof st.d!=="object")st.d={};
+  if(!E[st.ex])st.ex="cse";
+  // Migrate legacy shared keys to CSE equivalents so prior progress isn't lost
+  const migrate=(oldKey,newKey)=>{
+   Object.keys(st.d).forEach(k=>{
+    if(k.startsWith(oldKey+":")||k.startsWith(oldKey+"!")){
+     const nk=newKey+k.slice(oldKey.length);
+     if(!(nk in st.d))st.d[nk]=st.d[k];
+     delete st.d[k];
+    }
+   });
+  };
+  migrate("ds","ds_cse");
+  migrate("db","db_cse");
+  migrate("res","res_cse");
+ }
+}catch(e){}
+
+const sv=()=>{try{localStorage.setItem("gjc",JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=s=>document.querySelector(s);
+const ks=()=>E[st.ex][1].flatMap(g=>g[1]);
+const tp=k=>L[k][1].split(";").map(x=>x.trim()).filter(Boolean);
+const cnt=k=>{const t=tp(k);return[t.filter((_,i)=>st.d[k+":"+i]).length,t.length]};
+const sum=a=>a.reduce((p,k)=>{const c=cnt(k);return[p[0]+c[0],p[1]+c[1]]},[0,0]);
+const res=s=>{const i=s.indexOf(":"),r=s.slice(i+1),j=r.lastIndexOf("@");return{t:s[0],n:j<0?r:r.slice(0,j),u:j<0?"https://duckduckgo.com/?q="+encodeURIComponent(r):"https://"+r.slice(j+1)}};
+const rl=(r,k,j)=>{const x=res(r),b=TI[x.t]||TI.R;return`<div class="rs"><input type="checkbox" aria-label="Mark ${esc(x.n)} done" data-k="${k}!${j}" ${st.d[k+"!"+j]?"checked":""}><span class="bd ${b[1]}">${b[0]}</span><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a></div>`};
+
+function getTheme(){
+ return document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+}
+
+function draw(){
+ const e=E[st.ex],all=ks(),[d,t]=sum(all),pct=t?Math.round(100*d/t):0;
+ if(!all.includes(st.s))st.s=all[0];
+ const nk=all.find(k=>{const c=cnt(k);return c[0]<c[1]}),
+ nt=nk&&tp(nk).find((_,i)=>!st.d[nk+":"+i]);
+ const thLabel=getTheme()==="dark"?"Light":"Dark";
+
+ let h=`<div class="top"><div><h1>GATE &amp; JAM Compass</h1><p>Syllabus tracker and ranked resource library for long-term preparation. Tick topics as you finish them; progress stays on this device.</p></div>
+ <div class="st"><div><span>${esc(e[0])} progress</span><b>${d} / ${t} topics, ${pct}%</b></div><div class="bar"><i style="width:${pct}%"></i></div></div></div>
+ <div class="bar2"><div class="seg" role="group" aria-label="Exam">${Object.keys(E).map(x=>`<button data-ex="${x}" aria-pressed="${x===st.ex}">${esc(E[x][0])}</button>`).join("")}</div>
+ <div class="seg" role="group" aria-label="View">${[["plan","Study plan"],["syl","Syllabus"],["prac","Practice"]].map(x=>`<button data-v="${x[0]}" aria-pressed="${x[0]===st.v}">${x[1]}</button>`).join("")}<button data-th aria-label="Switch to ${thLabel} theme">${thLabel}</button></div></div>
+ <div class="lg">${Object.values(TI).map(b=>`<span><span class="bd ${b[1]}">${b[0]}</span> ${{pp:"read this first, cover to cover",ss:"second pass or different angle",rr:"dip in for depth and research",qq:"problems and platforms"}[b[1]]}</span>`).join("")}</div>`;
+
+ if(st.v==="plan"){
+  h+=nk?`<div class="nx"><div><span>Next up</span><b>${esc(L[nk][0])}</b><span>Start with: ${esc(nt)}</span></div><button class="btn" data-s="${nk}">Open subject</button></div>`:`<div class="nx"><b>Every topic ticked.</b></div>`;
+  const s=L[st.s],c=cnt(st.s);
+  h+=`<div class="main"><div class="nav">${e[1].map(g=>`<div><h3>${esc(g[0])}</h3>${g[1].map(k=>{const c=cnt(k);return`<button class="sb ${c[0]===c[1]?"dn":""}" data-s="${k}" aria-current="${k===st.s}">${esc(L[k][0])}<small>${c[0]} / ${c[1]} topics</small></button>`}).join("")}</div>`).join("")}</div>
+  <div class="pn" id="panel"><h2>${esc(s[0])}</h2><p class="note">${c[0]} of ${c[1]} topics done</p><h3>Syllabus topics</h3>
+  ${tp(st.s).map((x,i)=>`<label class="tp ${st.d[st.s+":"+i]?"on":""}"><input type="checkbox" data-k="${st.s}:${i}" ${st.d[st.s+":"+i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}
+  <h3>Resources</h3>${s[2].map((r,j)=>rl(r,st.s,j)).join("")}</div></div>`;
+ }else if(st.v==="syl"){
+  h+=`<div class="pn"><h2>${esc(e[0])} syllabus</h2><p class="note">A general outline that holds from year to year. Check the current official brochure for small changes.</p><div class="g">${all.map(k=>`<section><h3>${esc(L[k][0])}</h3><p>${tp(k).map(esc).join(" · ")}</p></section>`).join("")}</div></div>`;
+ }else{
+  const seen=new Set();
+  const q=all.flatMap(k=>L[k][2].filter(r=>r[0]==="Q")).filter(r=>{const u=res(r).u;if(seen.has(u))return false;seen.add(u);return true});
+  h+=`<div class="pn"><h2>Where to practise</h2><p class="note">Finish a subject, then solve its past-year questions by topic. In the last three months, switch to timed full papers and keep a log of every mistake.</p>
+  ${q.map(r=>{const x=res(r);return`<div class="rs"><span class="bd qq">Practice</span><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a></div>`}).join("")}
+  <h3>General platforms</h3>${X.map(x=>`<div class="rs"><span class="bd qq">Practice</span><a href="https://${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a></div>`).join("")}</div>`;
+ }
+ $("#app").innerHTML=h;
+}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.ex){st.ex=b.dataset.ex;st.s=null}
+ else if(b.dataset.v)st.v=b.dataset.v;
+ else if(b.dataset.s){
+  st.s=b.dataset.s;st.v="plan";sv();draw();
+  const p=$("#panel");if(p&&window.innerWidth<=820)p.scrollIntoView({behavior:"smooth",block:"start"});
+  return;
+ }
+ else if("th" in b.dataset){
+  const n=getTheme()==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=n;
+  try{localStorage.setItem("gjt",n)}catch(x){}
+  draw();return;
+ }else return;
+ sv();draw();
+});
+
+document.addEventListener("change",e=>{
+ const k=e.target.dataset.k;if(!k)return;
+ if(e.target.checked)st.d[k]=1;else delete st.d[k];
+ sv();draw();
+});
+
+try{const t=localStorage.getItem("gjt");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}
+draw();
+</script>
+</body>
+</html>
